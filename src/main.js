@@ -5,7 +5,7 @@ import STRUCTURES from './data/structures.json';
 import OBSERVATORIES from './data/observatories.json';
 import { createBgm } from './bgm.js';
 import { Ads } from './ads.js';
-import { t, isEn, setLang, applyI18n, mountainEn, prefEn, AREA_EN } from './i18n.js';
+import { t, lang, isEn, isJa, paren, LANGS, setLang, applyI18n, mountainEn, prefEn, AREA_EN } from './i18n.js';
 
 applyI18n(); // 端末の言語（または保存した言語）で表示する
 
@@ -22,7 +22,8 @@ const sfx = (name) => { if (sfxOn) audio.sfx(name); };
 const DEG = Math.PI / 180;
 const $ = (id) => document.getElementById(id);
 const wrap180 = (a) => ((a % 360) + 540) % 360 - 180;
-const dirName = (az) => t('dirs').split(',')[Math.round(((az % 360) + 360) % 360 / 22.5) % 16];
+const dirName = (az, key = 'dirs') => t(key).split(',')[Math.round(((az % 360) + 360) % 360 / 22.5) % 16];
+// コンパスの下の小さな表示用（方位の言葉が長い言語は短い表記）
 const fmtDist = (m) => (m < 10000 ? (m / 1000).toFixed(1) : Math.round(m / 1000)) + 'km';
 const classLabel = (cls) => (cls === 100 || cls === 200 || cls === 300 ? t(`class.${cls}`) : '');
 const RANK = { 100: 3, 200: 2, 300: 1, 0: 0 };
@@ -30,13 +31,13 @@ const rank = (p) => RANK[p.cls] || 0;
 // 同名の山を区別するための表示名（例: 駒ヶ岳（北海道））
 const NAME_COUNT = {};
 for (const m of MOUNTAINS) NAME_COUNT[m.name] = (NAME_COUNT[m.name] || 0) + 1;
-// 表示名（英語では山はローマ字、構造物・展望台は英語名）
+// 表示名（日本語・中国語は山は漢字、ほかの言語はローマ字。構造物・展望台は日本語以外では英語名）
 const STRUCT_EN = Object.fromEntries(STRUCTURES.map((x) => [x.name, x.en]));
 for (const m of MOUNTAINS) m.nameEn = mountainEn(m.yomi, m.name);
-const dispName = (p) => (!isEn() ? p.name : (p.structure ? STRUCT_EN[p.name] || p.name : p.nameEn || mountainEn(p.yomi, p.name)));
-const deckName = (o) => (isEn() ? o.en : o.name);
+const dispName = (p) => (isJa() ? p.name : p.structure ? STRUCT_EN[p.name] || p.name : isEn() ? p.nameEn || mountainEn(p.yomi, p.name) : p.name);
+const deckName = (o) => (isJa() ? o.name : o.en);
 const prefName = (p) => (isEn() ? prefEn(p) : p);
-const uniqueName = (m) => (NAME_COUNT[m.name] > 1 && m.pref ? (isEn() ? `${dispName(m)} (${prefEn(m.pref)})` : `${m.name}（${m.pref}）`) : dispName(m));
+const uniqueName = (m) => (NAME_COUNT[m.name] > 1 && m.pref ? `${dispName(m)}${paren(prefName(m.pref))}` : dispName(m));
 // 構造物ごとの展望台（同じ位置にある展望台）
 const STRUCT_DECKS = {};
 for (const st of STRUCTURES) {
@@ -51,18 +52,18 @@ const deckShort = (d, struct) => {
   return sp > 0 && struct.startsWith(n.slice(0, sp)) ? n.slice(sp + 1) : n;
 };
 function questSub(p) {
-  return diff().noYomi && !isEn() ? describe(p).replace(`${p.yomi}・`, '') : describe(p);
+  return diff().noYomi && isJa() ? describe(p).replace(`${p.yomi}・`, '') : describe(p);
 }
 function describe(p) {
   if (p.structure) {
     const decks = STRUCT_DECKS[p.name];
     return decks
-      ? t('desc.structureDeck', { yomi: p.yomi, h: p.height, decks: decks.map((d) => `${isEn() ? d.deckEn : deckShort(d, p.name)} ${d.deck}m`).join(isEn() ? ', ' : '・') })
+      ? t('desc.structureDeck', { yomi: p.yomi, h: p.height, decks: decks.map((d) => `${isJa() ? deckShort(d, p.name) : d.deckEn} ${d.deck}m`).join(isJa() ? '・' : ', ') })
       : t('desc.structure', { yomi: p.yomi, h: p.height });
   }
-  if (isEn()) {
-    // 英語: 都道府県・標高・区分（よみや漢字の別名は出さない）
-    return [prefEn(p.pref), t('desc.elev', { h: p.elev }), classLabel(p.cls)].filter(Boolean).join(' · ');
+  if (!isJa()) {
+    // 日本語以外: 都道府県・標高・区分（よみや漢字の別名は出さない）
+    return [prefName(p.pref), t('desc.elev', { h: p.elev }), classLabel(p.cls)].filter(Boolean).join(' · ');
   }
   const parts = [p.yomi];
   if (p.alias || p.group) parts.push([p.alias, p.group].filter(Boolean).join('・'));
@@ -466,7 +467,7 @@ function drawLabels(list, color, big = false) {
   octx.font = `${big ? 'bold 19px' : 'bold 15px'} system-ui, sans-serif`;
   octx.textAlign = 'center';
   for (const o of items) {
-    const label = big ? `${dispName(o.p)}${isEn() ? ` (${fmtDist(o.p.dist)})` : `（${fmtDist(o.p.dist)}）`}` : dispName(o.p);
+    const label = big ? `${dispName(o.p)}${paren(fmtDist(o.p.dist))}` : dispName(o.p);
     const w = octx.measureText(label).width + 10, hgt = big ? 25 : 20;
     let ly = null;
     for (let k = 0; k < 6; k++) {
@@ -492,7 +493,7 @@ function updateCompass() {
   const half = Math.min(state.fov / 2, 80) * DEG, r = 40;
   $('compass-fov').setAttribute('d', `M0,0 L${-r * Math.sin(half)},${-r * Math.cos(half)} A${r},${r} 0 0 1 ${r * Math.sin(half)},${-r * Math.cos(half)} Z`);
   const hd = ((Math.round(state.heading) % 360) + 360) % 360;
-  $('compass-label').textContent = `${dirName(hd)} ${hd}°`;
+  $('compass-label').textContent = `${dirName(hd, 'dirsShort')} ${hd}°`;
   const total = state.obs ? Math.round(h0()) : 0;
   $('height-label').innerHTML = `<span class="h-total">${t('height.total', { h: total })}</span>`;
 }
@@ -824,10 +825,22 @@ function showResult() {
 }
 // ---------------- 言語（日本語 / English） ----------------
 // プライバシーポリシーは言語に合わせたページへ
-function updatePrivacyLink() { $('privacy-link').href = isEn() ? 'https://techgym.jp/privacy-policy-en/' : 'https://techgym.jp/privacy-policy/'; }
+function updatePrivacyLink() { $('privacy-link').href = isJa() ? 'https://techgym.jp/privacy-policy/' : 'https://techgym.jp/privacy-policy-en/'; }
 updatePrivacyLink();
+// トップ画面のタイトルが横幅に入りきらない言語では文字を小さくする
+function fitTitle() {
+  const h = document.querySelector('.start-title h1');
+  if (!h || !h.offsetParent) return;
+  h.style.fontSize = '';
+  let s = parseFloat(getComputedStyle(h).fontSize);
+  const w = h.parentElement.clientWidth;
+  while (s > 22 && h.scrollWidth > w) { s -= 2; h.style.fontSize = s + 'px'; }
+}
+addEventListener('resize', fitTitle);
+fitTitle();
 function refreshLanguage() {
   applyI18n();
+  fitTitle();
   updatePrivacyLink();
   showBest();
   updateBgmButton();
@@ -838,7 +851,11 @@ function refreshLanguage() {
   updateScore();
   draw();
 }
-$('btn-lang').addEventListener('click', () => { setLang(isEn() ? 'ja' : 'en'); refreshLanguage(); });
+// 言語の切り替えメニュー（その言語自身の名前で並べる）
+const langSel = $('lang-select');
+langSel.innerHTML = LANGS.map(([code, label]) => `<option value="${code}">${label}</option>`).join('');
+langSel.value = lang;
+langSel.addEventListener('change', () => { setLang(langSel.value); refreshLanguage(); });
 
 // ---------------- 難易度の選択（開始画面・結果画面） ----------------
 function updateDifficultyButtons() {
@@ -1291,7 +1308,7 @@ function openPicker() {
     marker = L.marker([0, 0], { icon });
     for (const m of MOUNTAINS) {
       L.circleMarker([m.lat, m.lon], { radius: 2 + rank(m) * 0.7, color: ['#6c757d', '#52796f', '#2a6f97', '#c1121f'][rank(m)], weight: 1, fillOpacity: 0.8 })
-        .bindTooltip(() => `${dispName(m)} ${m.elev}m${classLabel(m.cls) ? (isEn() ? ` (${classLabel(m.cls)})` : `（${classLabel(m.cls)}）`) : ''}`).on('click', () => { sfx('tap'); pick(m.lat, m.lon, uniqueName(m), m.elev); }).addTo(map);
+        .bindTooltip(() => `${dispName(m)} ${m.elev}m${classLabel(m.cls) ? paren(classLabel(m.cls)) : ''}`).on('click', () => { sfx('tap'); pick(m.lat, m.lon, uniqueName(m), m.elev); }).addTo(map);
     }
     // 展望台（同じ建物の展望台は1つの印にまとめ、タップで選ぶ）
     const deckIcon = L.divIcon({
@@ -1381,7 +1398,7 @@ function buildDeckSelect() {
   const areas = [...new Set(OBSERVATORIES.map((o) => o.area))];
   const cur = $('deck-select').value;
   $('deck-select').innerHTML = `<option value="">${t('picker.deckSelect')}</option>` + areas.map((a) =>
-    `<optgroup label="${isEn() ? AREA_EN[a] || a : a}">${OBSERVATORIES.map((o, i) => (o.area === a ? `<option value="${i}">${deckName(o)}${isEn() ? ` (${o.deck} m)` : `（${o.deck}m）`}</option>` : '')).join('')}</optgroup>`).join('');
+    `<optgroup label="${isJa() ? a : AREA_EN[a] || a}">${OBSERVATORIES.map((o, i) => (o.area === a ? `<option value="${i}">${deckName(o)}${isJa() ? `（${o.deck}m）` : ` (${o.deck} m)`}</option>` : '')).join('')}</optgroup>`).join('');
   $('deck-select').value = cur;
 }
 function selectDeck(i) {
@@ -1401,7 +1418,7 @@ $('btn-start-deck').addEventListener('click', () => {
 
 // datalist
 function buildPeakList() {
-  $('peak-list').innerHTML = MOUNTAINS.map((m) => `<option value="${uniqueName(m)}">${isEn() ? '' : m.yomi + ' '}${m.elev}m</option>`).join('');
+  $('peak-list').innerHTML = MOUNTAINS.map((m) => `<option value="${uniqueName(m)}">${isJa() ? m.yomi + ' ' : ''}${m.elev}m</option>`).join('');
 }
 buildPeakList();
 $('opt-source').addEventListener('change', () => initWorker());
@@ -1413,4 +1430,14 @@ $('opt-buildings').addEventListener('change', () => {
 resize();
 // web-only:start（撮影・テスト用のフック。アプリには入れない）
 window.__yama = state; // デバッグ用
+// 撮影用: お題の山を差し替えたあと、お題の表示（その言語の文言）と点数を描き直す
+window.__yamaName = (p) => dispName(p);
+window.__yamaQuest = () => {
+  const g = state.game, p = g.target;
+  $('quest-prefix').textContent = t('quest.prefix');
+  $('quest-name').textContent = dispName(p);
+  $('quest-suffix').textContent = t('quest.suffix', { n: g.round });
+  $('quest-sub').textContent = questSub(p);
+  updateScore();
+};
 // web-only:end

@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Berge finden</string>
+    <string name="title_activity_main">Berge finden</string>
+</resources>

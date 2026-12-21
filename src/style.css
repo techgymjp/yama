@@ -103,7 +103,7 @@ button.secondary { background: rgba(255,255,255,0.16); }
 /* トップ画面 */
 #start { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 20px calc(16px + var(--banner-h, 0px)); overflow: auto; }
 .start-inner { max-width: 440px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: 14px; }
-.start-title h1 { font-size: 64px; margin: 0; letter-spacing: 0.12em; line-height: 1.1; }
+.start-title h1 { font-size: 64px; margin: 0; letter-spacing: 0.12em; line-height: 1.1; white-space: nowrap; }
 .tagline { font-size: 19px; font-weight: 700; margin: 6px 0 0; line-height: 1.5; }
 .br-land { display: none; }
 .best { margin-top: 8px; font-size: 16px; color: #ffd166; font-weight: 700; min-height: 1.2em; }
@@ -269,12 +269,15 @@ button.secondary { background: rgba(255,255,255,0.16); }
 
 /* 言語の切り替え（トップ画面の下） */
 .lang-btn { padding: 3px 12px; font-size: 12px; border: 1px solid rgba(255,255,255,0.5); background: transparent; border-radius: 999px; }
+/* 言語の切り替えメニュー */
+select.lang-btn { color: #fff; background: rgba(255,255,255,0.08); padding: 3px 8px; max-width: 150px; font-family: inherit; }
+select.lang-btn option { color: #111; background: #fff; }
 
-/* 英語表示の調整 */
-html[lang="en"] .start-title h1 { letter-spacing: 0.02em; font-size: 50px; }
-html[lang="en"] #quest-name { margin-right: 0; }
+/* 日本語以外の表示の調整（タイトルが入りきらないときは main.js の fitTitle で小さくする） */
+html:not([lang="ja"]) .start-title h1 { letter-spacing: 0.02em; font-size: 50px; }
+html:not([lang="ja"]) #quest-name { margin-right: 0; }
 @media (orientation: landscape) and (max-height: 500px) {
-  html[lang="en"] .start-title h1 { font-size: 44px; }
+  html:not([lang="ja"]) .start-title h1 { font-size: 44px; }
 }
 
 /* web-only:start */
