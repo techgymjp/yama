@@ -63,7 +63,7 @@ export default {
   'title.0': 'ปรมาจารย์ภูเขา', 'title.1': 'ผู้เชี่ยวชาญภูเขา', 'title.2': 'คนรักภูเขา', 'title.3': 'นักเดินป่า', 'title.4': 'นักเดินป่ามือใหม่',
   'result.share': 'แชร์ผล', 'result.shareX': 'แชร์บน X', 'result.shareLine': 'ส่งทาง LINE', 'result.copy': 'คัดลอก',
   'result.again': 'เล่นอีกครั้ง (ที่เดิม)', 'result.place': 'เปลี่ยนที่', 'result.view': 'ดูทิวทัศน์', 'result.top': 'หน้าแรก',
-  'share.text': 'ได้ {pts} คะแนน ({title}) ในเกมหาภูเขา [{level}]! ถูก {correct}/{total} ข้อ{place} เวลา {time}{retries} #PeakFinder',
+  'share.text': 'ได้ {pts} คะแนน ({title}) ในเกมหาภูเขา [{level}]! ถูก {correct}/{total} ข้อ{place} เวลา {time}{retries} #PeakFinder #techgym',
   'share.place': ' จาก {name}', 'share.retries': ' ลองใหม่ {n} ครั้ง', 'share.dialog': 'แชร์ผล', 'share.copied': 'คัดลอกผลแล้ว',
   'time.s': '{s} วิ', 'time.ms': '{m} นาที {s} วิ',
   'follow.on': 'เปิดเข็มทิศ: ทิวทัศน์หมุนตามทิศของโทรศัพท์', 'follow.off': 'ปิดเข็มทิศแล้ว',

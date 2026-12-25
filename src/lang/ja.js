@@ -63,7 +63,7 @@ export default {
   'title.0': '山の達人', 'title.1': '山の上級者', 'title.2': '山好き', 'title.3': 'ハイカー', 'title.4': '山歩きビギナー',
   'result.share': '結果をシェア', 'result.shareX': 'Xでシェア', 'result.shareLine': 'LINEで送る', 'result.copy': 'コピー',
   'result.again': 'もう一度（同じ場所）', 'result.place': '場所を変える', 'result.view': '景色を見る', 'result.top': 'トップへ',
-  'share.text': '山探し【{level}】で{pts}点（{title}）！{place}{total}問中{correct}問正解・タイム{time}{retries} #山探し',
+  'share.text': '山探し【{level}】で{pts}点（{title}）！{place}{total}問中{correct}問正解・タイム{time}{retries} #山探し #techgym',
   'share.place': '{name}から', 'share.retries': '・やり直し{n}回', 'share.dialog': '結果をシェア', 'share.copied': '結果をコピーしました',
   'time.s': '{s}秒', 'time.ms': '{m}分{s}秒',
   'follow.on': 'コンパス追従オン：スマホを向けた方角の景色になります', 'follow.off': 'コンパス追従をオフにしました',

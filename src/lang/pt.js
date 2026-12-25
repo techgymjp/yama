@@ -63,7 +63,7 @@ export default {
   'title.0': 'Mestre das montanhas', 'title.1': 'Especialista em montanhas', 'title.2': 'Amante das montanhas', 'title.3': 'Trilheiro', 'title.4': 'Trilheiro iniciante',
   'result.share': 'Compartilhar', 'result.shareX': 'Compartilhar no X', 'result.shareLine': 'Enviar pelo LINE', 'result.copy': 'Copiar',
   'result.again': 'De novo (mesmo local)', 'result.place': 'Outro local', 'result.view': 'Ver paisagem', 'result.top': 'Início',
-  'share.text': 'Fiz {pts} pts ({title}) no Ache a Montanha [{level}]! {correct}/{total} certas{place}, tempo {time}{retries} #PeakFinder',
+  'share.text': 'Fiz {pts} pts ({title}) no Ache a Montanha [{level}]! {correct}/{total} certas{place}, tempo {time}{retries} #PeakFinder #techgym',
   'share.place': ' de {name}', 'share.retries': ', {n} tentativas extras', 'share.dialog': 'Compartilhar resultado', 'share.copied': 'Resultado copiado',
   'time.s': '{s}s', 'time.ms': '{m}min {s}s',
   'follow.on': 'Bússola ligada: a vista segue a direção do celular', 'follow.off': 'Bússola desligada',

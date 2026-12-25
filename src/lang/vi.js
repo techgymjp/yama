@@ -63,7 +63,7 @@ export default {
   'title.0': 'Bậc thầy núi non', 'title.1': 'Chuyên gia núi', 'title.2': 'Người yêu núi', 'title.3': 'Người đi bộ đường dài', 'title.4': 'Người mới leo núi',
   'result.share': 'Chia sẻ', 'result.shareX': 'Chia sẻ lên X', 'result.shareLine': 'Gửi qua LINE', 'result.copy': 'Sao chép',
   'result.again': 'Chơi lại (cùng nơi)', 'result.place': 'Đổi nơi', 'result.view': 'Xem khung cảnh', 'result.top': 'Đầu',
-  'share.text': 'Mình được {pts} điểm ({title}) trong Tìm Núi [{level}]! Đúng {correct}/{total}{place}, thời gian {time}{retries} #PeakFinder',
+  'share.text': 'Mình được {pts} điểm ({title}) trong Tìm Núi [{level}]! Đúng {correct}/{total}{place}, thời gian {time}{retries} #PeakFinder #techgym',
   'share.place': ' từ {name}', 'share.retries': ', thử lại {n} lần', 'share.dialog': 'Chia sẻ kết quả', 'share.copied': 'Đã sao chép kết quả',
   'time.s': '{s}s', 'time.ms': '{m}p {s}s',
   'follow.on': 'Bật la bàn: khung cảnh theo hướng điện thoại', 'follow.off': 'Đã tắt la bàn',

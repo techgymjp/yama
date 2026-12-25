@@ -63,7 +63,7 @@ export default {
   'title.0': 'Maestro delle montagne', 'title.1': 'Esperto di montagne', 'title.2': 'Amante della montagna', 'title.3': 'Escursionista', 'title.4': 'Escursionista principiante',
   'result.share': 'Condividi', 'result.shareX': 'Condividi su X', 'result.shareLine': 'Invia con LINE', 'result.copy': 'Copia',
   'result.again': 'Ancora (stesso luogo)', 'result.place': 'Altro luogo', 'result.view': 'Guarda il panorama', 'result.top': 'Inizio',
-  'share.text': 'Ho fatto {pts} pt ({title}) a Trova la montagna [{level}]! {correct}/{total} giuste{place}, tempo {time}{retries} #PeakFinder',
+  'share.text': 'Ho fatto {pts} pt ({title}) a Trova la montagna [{level}]! {correct}/{total} giuste{place}, tempo {time}{retries} #PeakFinder #techgym',
   'share.place': ' da {name}', 'share.retries': ', {n} tentativi', 'share.dialog': 'Condividi il risultato', 'share.copied': 'Risultato copiato',
   'time.s': '{s}s', 'time.ms': '{m}min {s}s',
   'follow.on': 'Bussola attiva: la vista segue la direzione del telefono', 'follow.off': 'Bussola disattivata',

@@ -63,7 +63,7 @@ export default {
   'title.0': '山岳達人', 'title.1': '山岳高手', 'title.2': '愛山人', 'title.3': '健行者', 'title.4': '登山新手',
   'result.share': '分享結果', 'result.shareX': '分享到 X', 'result.shareLine': '用 LINE 傳送', 'result.copy': '複製',
   'result.again': '再玩一次（同地點）', 'result.place': '換地點', 'result.view': '看風景', 'result.top': '首頁',
-  'share.text': '我在找山【{level}】得到 {pts} 分（{title}）！{place}{total}題中答對 {correct}題・時間 {time}{retries} #PeakFinder',
+  'share.text': '我在找山【{level}】得到 {pts} 分（{title}）！{place}{total}題中答對 {correct}題・時間 {time}{retries} #PeakFinder #techgym',
   'share.place': '從{name}・', 'share.retries': '・重來 {n}次', 'share.dialog': '分享結果', 'share.copied': '已複製結果',
   'time.s': '{s}秒', 'time.ms': '{m}分{s}秒',
   'follow.on': '指南針開啟：顯示手機朝向的風景', 'follow.off': '已關閉指南針',

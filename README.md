@@ -75,7 +75,7 @@ Android のアプリ名も言語ごとに `android/app/src/main/res/values-<言�
 - 「展望台から見る」では、その展望台の高さ（`src/data/observatories.json`、地上からのおおよその値）から見る。▲▼で通常の段階の高さに移れる。
 
 ### 結果のシェア
-- 結果画面の「結果をシェア」は端末の共有機能（非対応ならX）、ほかにX・LINE・コピーのボタンがある。共有するURLは `src/main.js` の `SHARE_URL`。
+- 結果画面の「結果をシェア」は端末の共有機能（非対応ならX）、ほかにX・LINE・コピーのボタンがある。共有するURLは `src/main.js` の `SHARE_URL`（Web 版 https://techgymjp.github.io/yama/）。共有文の末尾に #techgym を付ける。
 
 ### サウンド
 - BGM はスイス風ヨーデルのオリジナル曲を Web Audio でその場で合成しています（`src/bgm.js`、音源ファイルなし）。3/4拍子のアコーディオンとベース、地声と裏声を行き来するヨーデルの声、カウベル、山びこ。ツールバーの「♪」でオン・オフ。

@@ -63,7 +63,7 @@ export default {
   'title.0': 'Мастер гор', 'title.1': 'Знаток гор', 'title.2': 'Любитель гор', 'title.3': 'Турист', 'title.4': 'Начинающий турист',
   'result.share': 'Поделиться', 'result.shareX': 'Поделиться в X', 'result.shareLine': 'Отправить в LINE', 'result.copy': 'Копировать',
   'result.again': 'Ещё раз (то же место)', 'result.place': 'Другое место', 'result.view': 'Смотреть вид', 'result.top': 'В начало',
-  'share.text': 'Я набрал {pts} оч. ({title}) в «Найди гору» [{level}]! Верно {correct}/{total}{place}, время {time}{retries} #PeakFinder',
+  'share.text': 'Я набрал {pts} оч. ({title}) в «Найди гору» [{level}]! Верно {correct}/{total}{place}, время {time}{retries} #PeakFinder #techgym',
   'share.place': ' с места «{name}»', 'share.retries': ', повторов: {n}', 'share.dialog': 'Поделиться результатом', 'share.copied': 'Результат скопирован',
   'time.s': '{s}с', 'time.ms': '{m}м {s}с',
   'follow.on': 'Компас включён: вид следует за направлением телефона', 'follow.off': 'Компас выключен',

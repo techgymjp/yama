@@ -63,7 +63,7 @@ export default {
   'title.0': 'Mountain Master', 'title.1': 'Mountain Expert', 'title.2': 'Mountain Lover', 'title.3': 'Hiker', 'title.4': 'Beginner Hiker',
   'result.share': 'Share result', 'result.shareX': 'Share on X', 'result.shareLine': 'Send with LINE', 'result.copy': 'Copy',
   'result.again': 'Play again (same place)', 'result.place': 'New place', 'result.view': 'See the view', 'result.top': 'Top',
-  'share.text': 'I scored {pts} pts ({title}) on Peak Finder [{level}]! {correct}/{total} correct{place}, time {time}{retries} #PeakFinder',
+  'share.text': 'I scored {pts} pts ({title}) on Peak Finder [{level}]! {correct}/{total} correct{place}, time {time}{retries} #PeakFinder #techgym',
   'share.place': ' from {name}', 'share.retries': ', {n} retries', 'share.dialog': 'Share result', 'share.copied': 'Result copied',
   'time.s': '{s}s', 'time.ms': '{m}m {s}s',
   'follow.on': 'Compass on: the view follows the direction your phone points', 'follow.off': 'Compass off',

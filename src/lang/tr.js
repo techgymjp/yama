@@ -63,7 +63,7 @@ export default {
   'title.0': 'Dağ Ustası', 'title.1': 'Dağ Uzmanı', 'title.2': 'Dağ Tutkunu', 'title.3': 'Yürüyüşçü', 'title.4': 'Acemi Yürüyüşçü',
   'result.share': 'Paylaş', 'result.shareX': 'X\'te paylaş', 'result.shareLine': 'LINE ile gönder', 'result.copy': 'Kopyala',
   'result.again': 'Tekrar (aynı yer)', 'result.place': 'Başka yer', 'result.view': 'Manzaraya bak', 'result.top': 'Başa',
-  'share.text': 'Dağı Bul [{level}] oyununda {pts} puan aldım ({title})! {correct}/{total} doğru{place}, süre {time}{retries} #PeakFinder',
+  'share.text': 'Dağı Bul [{level}] oyununda {pts} puan aldım ({title})! {correct}/{total} doğru{place}, süre {time}{retries} #PeakFinder #techgym',
   'share.place': ' ({name})', 'share.retries': ', {n} tekrar', 'share.dialog': 'Sonucu paylaş', 'share.copied': 'Sonuç kopyalandı',
   'time.s': '{s}sn', 'time.ms': '{m}dk {s}sn',
   'follow.on': 'Pusula açık: manzara telefonun yönünü izler', 'follow.off': 'Pusula kapalı',

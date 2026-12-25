@@ -63,7 +63,7 @@ export default {
   'title.0': '산의 달인', 'title.1': '산 고수', 'title.2': '산 애호가', 'title.3': '하이커', 'title.4': '등산 초보',
   'result.share': '결과 공유', 'result.shareX': 'X에 공유', 'result.shareLine': 'LINE으로 보내기', 'result.copy': '복사',
   'result.again': '다시 하기 (같은 장소)', 'result.place': '장소 바꾸기', 'result.view': '풍경 보기', 'result.top': '처음으로',
-  'share.text': '산 찾기【{level}】에서 {pts}점 ({title})! {place}{total}문제 중 {correct}문제 정답 · 시간 {time}{retries} #PeakFinder',
+  'share.text': '산 찾기【{level}】에서 {pts}점 ({title})! {place}{total}문제 중 {correct}문제 정답 · 시간 {time}{retries} #PeakFinder #techgym',
   'share.place': '{name}에서 ', 'share.retries': ' · 재도전 {n}번', 'share.dialog': '결과 공유', 'share.copied': '결과를 복사했습니다',
   'time.s': '{s}초', 'time.ms': '{m}분 {s}초',
   'follow.on': '나침반 켜짐: 휴대폰을 향한 방향의 풍경이 됩니다', 'follow.off': '나침반을 껐습니다',

@@ -63,7 +63,7 @@ export default {
   'title.0': 'Bergmeister', 'title.1': 'Bergexperte', 'title.2': 'Bergfreund', 'title.3': 'Wanderer', 'title.4': 'Wander-Neuling',
   'result.share': 'Teilen', 'result.shareX': 'Auf X teilen', 'result.shareLine': 'Mit LINE senden', 'result.copy': 'Kopieren',
   'result.again': 'Nochmal (gleicher Ort)', 'result.place': 'Neuer Ort', 'result.view': 'Aussicht ansehen', 'result.top': 'Start',
-  'share.text': '{pts} Punkte ({title}) bei Berge finden [{level}]! {correct}/{total} richtig{place}, Zeit {time}{retries} #PeakFinder',
+  'share.text': '{pts} Punkte ({title}) bei Berge finden [{level}]! {correct}/{total} richtig{place}, Zeit {time}{retries} #PeakFinder #techgym',
   'share.place': ' von {name}', 'share.retries': ', {n} Wiederholungen', 'share.dialog': 'Ergebnis teilen', 'share.copied': 'Ergebnis kopiert',
   'time.s': '{s}s', 'time.ms': '{m}min {s}s',
   'follow.on': 'Kompass an: die Ansicht folgt der Richtung deines Handys', 'follow.off': 'Kompass aus',

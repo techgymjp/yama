@@ -869,7 +869,7 @@ document.querySelectorAll('.difficulty button').forEach((b) => b.addEventListene
 updateDifficultyButtons();
 
 // ---------------- シェア ----------------
-const SHARE_URL = 'https://techgym.jp/column/claude-code-game-yama/';
+const SHARE_URL = 'https://techgymjp.github.io/yama/';
 function shareText() {
   const g = state.game;
   const place = state.obs && state.obs.name && !state.obs.generic ? t('share.place', { name: state.obs.name }) : '';

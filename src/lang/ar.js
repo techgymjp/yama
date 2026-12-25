@@ -63,7 +63,7 @@ export default {
   'title.0': 'خبير الجبال الأول', 'title.1': 'خبير جبال', 'title.2': 'محب الجبال', 'title.3': 'متنزّه', 'title.4': 'متنزّه مبتدئ',
   'result.share': 'مشاركة', 'result.shareX': 'شارك على X', 'result.shareLine': 'أرسل عبر LINE', 'result.copy': 'نسخ',
   'result.again': 'مرة أخرى (نفس المكان)', 'result.place': 'مكان آخر', 'result.view': 'شاهد المنظر', 'result.top': 'البداية',
-  'share.text': 'حصلت على {pts} نقطة ({title}) في اكتشف الجبل [{level}]! {correct}/{total} صحيحة{place}، الوقت {time}{retries} #PeakFinder',
+  'share.text': 'حصلت على {pts} نقطة ({title}) في اكتشف الجبل [{level}]! {correct}/{total} صحيحة{place}، الوقت {time}{retries} #PeakFinder #techgym',
   'share.place': ' من {name}', 'share.retries': '، {n} إعادة', 'share.dialog': 'شارك النتيجة', 'share.copied': 'تم نسخ النتيجة',
   'time.s': '{s} ث', 'time.ms': '{m} د {s} ث',
   'follow.on': 'البوصلة مفعّلة: يتبع المنظر اتجاه هاتفك', 'follow.off': 'تم إيقاف البوصلة',

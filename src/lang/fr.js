@@ -63,7 +63,7 @@ export default {
   'title.0': 'Maître des montagnes', 'title.1': 'Expert des montagnes', 'title.2': 'Amoureux des montagnes', 'title.3': 'Randonneur', 'title.4': 'Randonneur débutant',
   'result.share': 'Partager', 'result.shareX': 'Partager sur X', 'result.shareLine': 'Envoyer avec LINE', 'result.copy': 'Copier',
   'result.again': 'Rejouer (même lieu)', 'result.place': 'Autre lieu', 'result.view': 'Voir le paysage', 'result.top': 'Accueil',
-  'share.text': 'J’ai fait {pts} pts ({title}) à Trouve la montagne [{level}] ! {correct}/{total} justes{place}, temps {time}{retries} #PeakFinder',
+  'share.text': 'J’ai fait {pts} pts ({title}) à Trouve la montagne [{level}] ! {correct}/{total} justes{place}, temps {time}{retries} #PeakFinder #techgym',
   'share.place': ' depuis {name}', 'share.retries': ', {n} essais', 'share.dialog': 'Partager le résultat', 'share.copied': 'Résultat copié',
   'time.s': '{s} s', 'time.ms': '{m} min {s} s',
   'follow.on': 'Boussole activée : la vue suit la direction du téléphone', 'follow.off': 'Boussole désactivée',

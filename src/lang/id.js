@@ -63,7 +63,7 @@ export default {
   'title.0': 'Master Gunung', 'title.1': 'Ahli Gunung', 'title.2': 'Pencinta Gunung', 'title.3': 'Pendaki', 'title.4': 'Pendaki Pemula',
   'result.share': 'Bagikan', 'result.shareX': 'Bagikan ke X', 'result.shareLine': 'Kirim lewat LINE', 'result.copy': 'Salin',
   'result.again': 'Main lagi (tempat sama)', 'result.place': 'Tempat lain', 'result.view': 'Lihat pemandangan', 'result.top': 'Awal',
-  'share.text': 'Aku dapat {pts} poin ({title}) di Temukan Gunung [{level}]! {correct}/{total} benar{place}, waktu {time}{retries} #PeakFinder',
+  'share.text': 'Aku dapat {pts} poin ({title}) di Temukan Gunung [{level}]! {correct}/{total} benar{place}, waktu {time}{retries} #PeakFinder #techgym',
   'share.place': ' dari {name}', 'share.retries': ', {n} kali ulang', 'share.dialog': 'Bagikan hasil', 'share.copied': 'Hasil disalin',
   'time.s': '{s}d', 'time.ms': '{m}m {s}d',
   'follow.on': 'Kompas aktif: pemandangan mengikuti arah ponselmu', 'follow.off': 'Kompas mati',
