@@ -22,6 +22,9 @@ const version = process.env.VERSION_CODE
   : 'dev';
 fs.writeFileSync(path.join(out, 'build-info.js'), `// ビルド時に生成\nwindow.APP_VERSION = '${version}';\n`);
 
+// シェア用の画像（OGP）は Web 版だけで使う
+if (app) fs.rmSync(path.join(out, 'ogp.jpg'), { force: true });
+
 // アプリ用に取り除き忘れがあればビルドを止める
 if (app) {
   const banned = [/web-only/, /__yama/, /__compass/, /__lastRenderMs/, /__renderCount/, /play\.google\.com/i, /Google Play/, /store-link/];
